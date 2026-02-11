@@ -1,23 +1,21 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-@theme {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: #1d4ed8;
-  --color-secondary: #334155;
+@theme inline {
+  --color-primary: #1d4ed8; /* Blue 700 */
+  --color-secondary: #334155; /* Slate 700 */
   --radius-lg: 1.5rem;
 }
 
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
+  --primary: #1d4ed8;
+  --primary-foreground: #ffffff;
 }
 
 @layer base {
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    @apply antialiased;
+    @apply bg-background text-foreground antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply tracking-tight;
