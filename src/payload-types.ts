@@ -69,8 +69,10 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
-    snacks: Snack;
+    agencies: Agency;
+    vehicles: Vehicle;
     orders: Order;
+    snacks: Snack;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
@@ -79,8 +81,10 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    snacks: SnacksSelect<false> | SnacksSelect<true>;
+    agencies: AgenciesSelect<false> | AgenciesSelect<true>;
+    vehicles: VehiclesSelect<false> | VehiclesSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
+    snacks: SnacksSelect<false> | SnacksSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
@@ -165,20 +169,41 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "snacks".
+ * via the `definition` "agencies".
  */
-export interface Snack {
+export interface Agency {
   id: number;
   name: string;
-  description: string;
+  logo: number | Media;
+  phone: string;
+  whatsapp: string;
+  address: string;
+  description?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vehicles".
+ */
+export interface Vehicle {
+  id: number;
+  make: string;
+  model: string;
+  version?: string | null;
+  year: number;
   price: number;
-  image?: (number | null) | Media;
-  /**
-   * Use this for placeholder images or external image URLs. Either image or imageUrl should be provided.
-   */
-  imageUrl?: string | null;
-  available?: boolean | null;
-  category: 'chips' | 'candy' | 'cookies' | 'nuts' | 'crackers' | 'drinks';
+  km: number;
+  type: 'car' | 'moto' | 'truck' | 'utility';
+  fuel?: ('flex' | 'gasoline' | 'ethanol' | 'diesel' | 'electric') | null;
+  transmission?: ('manual' | 'automatic') | null;
+  images: {
+    image?: (number | null) | Media;
+    id?: string | null;
+  }[];
+  agency: number | Agency;
+  featured?: boolean | null;
+  description?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -202,6 +227,25 @@ export interface Order {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "snacks".
+ */
+export interface Snack {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  image?: (number | null) | Media;
+  /**
+   * Use this for placeholder images or external image URLs. Either image or imageUrl should be provided.
+   */
+  imageUrl?: string | null;
+  available?: boolean | null;
+  category: 'chips' | 'candy' | 'cookies' | 'nuts' | 'crackers' | 'drinks';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
@@ -216,12 +260,20 @@ export interface PayloadLockedDocument {
         value: number | Media;
       } | null)
     | ({
-        relationTo: 'snacks';
-        value: number | Snack;
+        relationTo: 'agencies';
+        value: number | Agency;
+      } | null)
+    | ({
+        relationTo: 'vehicles';
+        value: number | Vehicle;
       } | null)
     | ({
         relationTo: 'orders';
         value: number | Order;
+      } | null)
+    | ({
+        relationTo: 'snacks';
+        value: number | Snack;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -310,16 +362,41 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "snacks_select".
+ * via the `definition` "agencies_select".
  */
-export interface SnacksSelect<T extends boolean = true> {
+export interface AgenciesSelect<T extends boolean = true> {
   name?: T;
+  logo?: T;
+  phone?: T;
+  whatsapp?: T;
+  address?: T;
   description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vehicles_select".
+ */
+export interface VehiclesSelect<T extends boolean = true> {
+  make?: T;
+  model?: T;
+  version?: T;
+  year?: T;
   price?: T;
-  image?: T;
-  imageUrl?: T;
-  available?: T;
-  category?: T;
+  km?: T;
+  type?: T;
+  fuel?: T;
+  transmission?: T;
+  images?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  agency?: T;
+  featured?: T;
+  description?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -339,6 +416,21 @@ export interface OrdersSelect<T extends boolean = true> {
   status?: T;
   totalAmount?: T;
   orderDate?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "snacks_select".
+ */
+export interface SnacksSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  price?: T;
+  image?: T;
+  imageUrl?: T;
+  available?: T;
+  category?: T;
   updatedAt?: T;
   createdAt?: T;
 }
