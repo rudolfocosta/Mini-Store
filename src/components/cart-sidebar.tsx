@@ -18,7 +18,7 @@ export const CartSidebar: React.FC = () => {
 
   return (
     <>
-      {/* Enhanced Overlay */}
+      {/* Overlay */}
       <div
         className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 transition-opacity duration-300"
         onClick={closeCart}
@@ -30,10 +30,10 @@ export const CartSidebar: React.FC = () => {
         <div className="p-6 border-b border-gray-200/60 bg-gradient-to-r from-gray-50/80 to-white/80 backdrop-blur-sm">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-gray-800 flex items-center gap-3">
-              <div className="p-2 bg-gradient-to-r from-amber-500 to-rose-500 rounded-full">
+              <div className="p-2 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full">
                 <ShoppingCart className="h-5 w-5 text-white" />
               </div>
-              Your Cart ({getTotalItems()})
+              Seu Carrinho ({getTotalItems()})
             </h2>
             <Button
               variant="ghost"
@@ -47,57 +47,49 @@ export const CartSidebar: React.FC = () => {
         </div>
 
         {state.items.length === 0 ? (
-          /* Empty Cart */
+          /* Carrinho Vazio */
           <div className="flex-1 flex items-center justify-center p-8">
             <div className="text-center space-y-6">
-              <div className="w-24 h-24 bg-gradient-to-r from-amber-400 to-rose-400 rounded-full mx-auto flex items-center justify-center">
+              <div className="w-24 h-24 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-full mx-auto flex items-center justify-center">
                 <ShoppingCart className="h-12 w-12 text-white" />
               </div>
               <div className="space-y-2">
-                <p className="text-xl font-semibold text-gray-800">Your cart is empty</p>
-                <p className="text-gray-600">Add some delicious snacks to get started!</p>
+                <p className="text-xl font-semibold text-gray-800">Seu carrinho está vazio</p>
+                <p className="text-gray-600">Adicione itens para começar!</p>
               </div>
               <Button
                 onClick={closeCart}
-                className="bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 border-0 text-white px-6 py-3 rounded-full shadow-lg hover:shadow-amber-500/25 transition-all duration-300 hover:scale-105"
+                className="bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 border-0 text-white px-6 py-3 rounded-full shadow-lg transition-all duration-300 hover:scale-105"
               >
-                Continue Shopping
+                Continuar Navegando
               </Button>
             </div>
           </div>
         ) : (
           <>
-            {/* Cart Items */}
+            {/* Itens do Carrinho */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
               {state.items.map((item, index) => (
                 <Card
                   key={item.id}
-                  className="group relative overflow-hidden rounded-2xl border border-gray-200/60 bg-white/90 backdrop-blur-xl shadow-lg transition-all duration-300 hover:shadow-xl hover:shadow-amber-500/10 hover:border-amber-300/50 p-0"
-                  style={{
-                    animationDelay: `${index * 50}ms`,
-                  }}
+                  className="group relative overflow-hidden rounded-2xl border border-gray-200/60 bg-white/90 backdrop-blur-xl shadow-lg transition-all duration-300 p-0"
                 >
-                  {/* Card Glow Effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-amber-100/20 to-rose-100/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
                   <div className="relative z-10 p-4">
                     <div className="flex gap-4">
-                      {/* Item Image */}
                       {item.image && (
                         <div className="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 shadow-md">
                           <Image
                             src={item.image.url}
                             alt={item.image.alt || item.name}
                             fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            className="object-cover"
                           />
                         </div>
                       )}
 
-                      {/* Item Details */}
                       <div className="flex-1 min-w-0 space-y-2">
                         <div className="flex items-start justify-between">
-                          <h3 className="font-semibold text-gray-800 group-hover:text-amber-600 transition-colors duration-300 leading-tight">
+                          <h3 className="font-semibold text-gray-800 leading-tight">
                             {item.name}
                           </h3>
                           <Button
@@ -117,28 +109,27 @@ export const CartSidebar: React.FC = () => {
                           {item.category}
                         </Badge>
 
-                        <p className="text-lg font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
-                          ${item.price.toFixed(2)} each
+                        <p className="text-lg font-bold text-blue-700">
+                          R$ {item.price.toLocaleString('pt-BR')}
                         </p>
 
-                        {/* Quantity Controls */}
                         <div className="flex items-center gap-3 pt-2">
                           <div className="flex items-center gap-2 bg-gray-50/80 rounded-full p-1">
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-8 w-8 p-0 rounded-full hover:bg-white transition-all duration-200"
+                              className="h-8 w-8 p-0 rounded-full hover:bg-white"
                               onClick={() => updateQuantity(item.id, item.quantity - 1)}
                             >
                               <Minus className="h-4 w-4" />
                             </Button>
-                            <span className="text-sm font-semibold w-8 text-center bg-white rounded-full py-1">
+                            <span className="text-sm font-semibold w-8 text-center">
                               {item.quantity}
                             </span>
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-8 w-8 p-0 rounded-full hover:bg-white transition-all duration-200"
+                              className="h-8 w-8 p-0 rounded-full hover:bg-white"
                               onClick={() => updateQuantity(item.id, item.quantity + 1)}
                             >
                               <Plus className="h-4 w-4" />
@@ -146,14 +137,6 @@ export const CartSidebar: React.FC = () => {
                           </div>
                         </div>
                       </div>
-                    </div>
-
-                    {/* Item Total */}
-                    <div className="flex justify-between items-center mt-4 pt-3 border-t border-gray-200/60">
-                      <span className="text-sm text-gray-600 font-medium">Subtotal:</span>
-                      <span className="text-lg font-bold text-gray-800">
-                        ${(item.price * item.quantity).toFixed(2)}
-                      </span>
                     </div>
                   </div>
                 </Card>
@@ -164,21 +147,19 @@ export const CartSidebar: React.FC = () => {
             <div className="border-t border-gray-200/60 bg-gradient-to-r from-gray-50/80 to-white/80 backdrop-blur-sm p-6 space-y-6">
               <div className="flex justify-between items-center">
                 <span className="text-xl font-bold text-gray-800">Total:</span>
-                <span className="text-2xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
-                  ${getTotalPrice().toFixed(2)}
+                <span className="text-2xl font-bold text-blue-700">
+                  R$ {getTotalPrice().toLocaleString('pt-BR')}
                 </span>
               </div>
-
-              <div className="h-px bg-gradient-to-r from-amber-400 to-rose-400 rounded-full"></div>
 
               <div className="space-y-3">
                 <Button
                   asChild
-                  className="w-full bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 border-0 text-white py-3 rounded-full shadow-lg hover:shadow-amber-500/25 transition-all duration-300 hover:scale-105"
+                  className="w-full bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 border-0 text-white py-3 rounded-full shadow-lg transition-all duration-300 hover:scale-105"
                   size="lg"
                 >
                   <Link href="/checkout" onClick={closeCart}>
-                    Proceed to Checkout
+                    Finalizar Compra
                   </Link>
                 </Button>
                 <Button
@@ -186,7 +167,7 @@ export const CartSidebar: React.FC = () => {
                   className="w-full border-gray-300 bg-white/80 backdrop-blur-sm hover:bg-gray-50 text-gray-700 py-3 rounded-full transition-all duration-300"
                   onClick={closeCart}
                 >
-                  Continue Shopping
+                  Continuar Navegando
                 </Button>
               </div>
             </div>

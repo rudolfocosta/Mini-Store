@@ -41,7 +41,7 @@ function LoginForm() {
     setError('')
 
     if (!formData.email || !formData.password) {
-      setError('Email and password are required')
+      setError('E-mail e senha são obrigatórios')
       setIsSubmitting(false)
       return
     }
@@ -59,15 +59,14 @@ function LoginForm() {
       })
 
       if (response.ok) {
-        // Login successful, redirect to home
         router.push('/')
         router.refresh()
       } else {
         const errorData = await response.json()
-        setError(errorData.message || 'Login failed. Please check your credentials.')
+        setError(errorData.message || 'Falha no login. Verifique suas credenciais.')
       }
     } catch (err) {
-      setError('Login failed. Please try again.')
+      setError('Falha no login. Tente novamente.')
     } finally {
       setIsSubmitting(false)
     }
@@ -77,22 +76,21 @@ function LoginForm() {
     <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4">
       <div className="max-w-md w-full space-y-8">
         <SiteHeader
-          title="Sign in to your account"
+          title="Entre na sua conta"
           subtitle={
             <>
-              Don&apos;t have an account?{' '}
-              <Link href="/register" className="font-medium text-red-600 hover:text-red-500">
-                Sign up
+              Não tem uma conta?{' '}
+              <Link href="/register" className="font-medium text-blue-600 hover:text-blue-500">
+                Cadastre-se
               </Link>
             </>
           }
         />
 
-        {/* Login Form */}
         <Card>
           <CardHeader>
-            <CardTitle>Welcome back</CardTitle>
-            <CardDescription>Enter your email and password to sign in</CardDescription>
+            <CardTitle>Bem-vindo de volta</CardTitle>
+            <CardDescription>Insira seu e-mail e senha para entrar</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -110,7 +108,7 @@ function LoginForm() {
 
               <div className="space-y-2">
                 <label htmlFor="email" className="text-sm font-medium text-gray-700">
-                  Email address
+                  E-mail
                 </label>
                 <Input
                   id="email"
@@ -119,20 +117,20 @@ function LoginForm() {
                   required
                   value={formData.email}
                   onChange={handleInputChange}
-                  placeholder="john@example.com"
+                  placeholder="seu@email.com"
                 />
               </div>
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label htmlFor="password" className="text-sm font-medium text-gray-700">
-                    Password
+                    Senha
                   </label>
                   <Link
                     href="/forgot-password"
-                    className="text-sm font-medium text-red-600 hover:text-red-500"
+                    className="text-sm font-medium text-blue-600 hover:text-blue-500"
                   >
-                    Forgot password?
+                    Esqueceu a senha?
                   </Link>
                 </div>
                 <Input
@@ -146,17 +144,16 @@ function LoginForm() {
                 />
               </div>
 
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? 'Signing in...' : 'Sign in'}
+              <Button type="submit" className="w-full bg-blue-700 hover:bg-blue-800" disabled={isSubmitting}>
+                {isSubmitting ? 'Entrando...' : 'Entrar'}
               </Button>
             </form>
           </CardContent>
         </Card>
 
-        {/* Back to Home */}
         <div className="text-center">
           <Link href="/" className="text-sm text-gray-600 hover:text-gray-900">
-            ← Back to home
+            ← Voltar para o início
           </Link>
         </div>
       </div>
@@ -168,7 +165,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center">Loading...</div>
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center">Carregando...</div>
       }
     >
       <LoginForm />

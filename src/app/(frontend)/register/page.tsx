@@ -34,21 +34,20 @@ export default function RegisterPage() {
     setIsSubmitting(true)
     setError('')
 
-    // Basic validation
     if (!formData.firstName || !formData.lastName || !formData.email || !formData.password) {
-      setError('All fields are required')
+      setError('Todos os campos são obrigatórios')
       setIsSubmitting(false)
       return
     }
 
     if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match')
+      setError('As senhas não coincidem')
       setIsSubmitting(false)
       return
     }
 
     if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters long')
+      setError('A senha deve ter pelo menos 6 caracteres')
       setIsSubmitting(false)
       return
     }
@@ -69,20 +68,13 @@ export default function RegisterPage() {
       })
 
       if (response.ok) {
-        // Registration successful, redirect to login
-        router.push('/login?message=Registration successful! Please log in.')
+        router.push('/login?message=Cadastro realizado com sucesso! Faça login.')
       } else {
         const errorData = await response.json()
-        console.error('Registration error:', response.status, errorData)
-        setError(
-          errorData.message ||
-            errorData.errors?.[0]?.message ||
-            'Registration failed. Please try again.',
-        )
+        setError(errorData.message || 'Falha no cadastro. Tente novamente.')
       }
     } catch (err) {
-      console.error('Registration fetch error:', err)
-      setError('Registration failed. Please try again.')
+      setError('Falha no cadastro. Tente novamente.')
     } finally {
       setIsSubmitting(false)
     }
@@ -92,22 +84,21 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4">
       <div className="max-w-md w-full space-y-8">
         <SiteHeader
-          title="Create your account"
+          title="Crie sua conta"
           subtitle={
             <>
-              Already have an account?{' '}
-              <Link href="/login" className="font-medium text-red-600 hover:text-red-500">
-                Sign in
+              Já tem uma conta?{' '}
+              <Link href="/login" className="font-medium text-blue-600 hover:text-blue-500">
+                Entrar
               </Link>
             </>
           }
         />
 
-        {/* Registration Form */}
         <Card>
           <CardHeader>
-            <CardTitle>Sign up</CardTitle>
-            <CardDescription>Enter your information to create an account</CardDescription>
+            <CardTitle>Cadastre-se</CardTitle>
+            <CardDescription>Insira suas informações para criar uma conta</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -120,7 +111,7 @@ export default function RegisterPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label htmlFor="firstName" className="text-sm font-medium text-gray-700">
-                    First Name
+                    Nome
                   </label>
                   <Input
                     id="firstName"
@@ -129,12 +120,12 @@ export default function RegisterPage() {
                     required
                     value={formData.firstName}
                     onChange={handleInputChange}
-                    placeholder="John"
+                    placeholder="João"
                   />
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="lastName" className="text-sm font-medium text-gray-700">
-                    Last Name
+                    Sobrenome
                   </label>
                   <Input
                     id="lastName"
@@ -143,14 +134,14 @@ export default function RegisterPage() {
                     required
                     value={formData.lastName}
                     onChange={handleInputChange}
-                    placeholder="Doe"
+                    placeholder="Silva"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
                 <label htmlFor="email" className="text-sm font-medium text-gray-700">
-                  Email address
+                  E-mail
                 </label>
                 <Input
                   id="email"
@@ -159,13 +150,13 @@ export default function RegisterPage() {
                   required
                   value={formData.email}
                   onChange={handleInputChange}
-                  placeholder="john@example.com"
+                  placeholder="joao@exemplo.com"
                 />
               </div>
 
               <div className="space-y-2">
                 <label htmlFor="password" className="text-sm font-medium text-gray-700">
-                  Password
+                  Senha
                 </label>
                 <Input
                   id="password"
@@ -180,7 +171,7 @@ export default function RegisterPage() {
 
               <div className="space-y-2">
                 <label htmlFor="confirmPassword" className="text-sm font-medium text-gray-700">
-                  Confirm Password
+                  Confirmar Senha
                 </label>
                 <Input
                   id="confirmPassword"
@@ -193,17 +184,16 @@ export default function RegisterPage() {
                 />
               </div>
 
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? 'Creating account...' : 'Create account'}
+              <Button type="submit" className="w-full bg-blue-700 hover:bg-blue-800" disabled={isSubmitting}>
+                {isSubmitting ? 'Criando conta...' : 'Criar conta'}
               </Button>
             </form>
           </CardContent>
         </Card>
 
-        {/* Back to Home */}
         <div className="text-center">
           <Link href="/" className="text-sm text-gray-600 hover:text-gray-900">
-            ← Back to home
+            ← Voltar para o início
           </Link>
         </div>
       </div>

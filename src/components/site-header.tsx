@@ -28,29 +28,29 @@ export function SiteHeader({
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative">
               <span className="text-3xl group-hover:scale-110 transition-transform duration-300">
-                🍿
+                🚗
               </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-amber-300 to-rose-300 rounded-full blur-lg opacity-0 group-hover:opacity-40 transition-opacity duration-300"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-300 to-indigo-300 rounded-full blur-lg opacity-0 group-hover:opacity-40 transition-opacity duration-300"></div>
             </div>
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-amber-600 via-rose-500 to-amber-600 bg-clip-text text-transparent tracking-tight">
-              Dyad Snacks
+            <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-700 via-blue-500 to-blue-700 bg-clip-text text-transparent tracking-tight">
+              Itabira Veículos
             </h1>
           </Link>
 
-          {/* Navigation and User Actions */}
+          {/* Navegação e Ações do Usuário */}
           <div className="flex items-center gap-4">
             {user ? (
               <>
                 <div className="hidden sm:flex items-center gap-4">
                   <span className="text-sm text-gray-600">
-                    Welcome, {user.firstName || user.email}
+                    Olá, {user.firstName || user.email}
                   </span>
                   <Button asChild variant="ghost" size="sm">
-                    <Link href="/my-orders">My Orders</Link>
+                    <Link href="/my-orders">Meus Pedidos</Link>
                   </Button>
                   {user.role === 'admin' && (
                     <Button asChild variant="ghost" size="sm">
-                      <Link href="/admin-dashboard">Admin</Link>
+                      <Link href="/admin-dashboard">Painel</Link>
                     </Button>
                   )}
                 </div>
@@ -60,10 +60,10 @@ export function SiteHeader({
             ) : (
               <div className="flex items-center gap-2">
                 <Button asChild variant="ghost" size="sm">
-                  <Link href="/login">Sign In</Link>
+                  <Link href="/login">Entrar</Link>
                 </Button>
-                <Button asChild size="sm">
-                  <Link href="/register">Sign Up</Link>
+                <Button asChild size="sm" className="bg-blue-700 hover:bg-blue-800">
+                  <Link href="/register">Cadastrar</Link>
                 </Button>
               </div>
             )}
@@ -73,11 +73,11 @@ export function SiteHeader({
     )
   }
 
-  // Simple variant (for auth pages, etc.)
+  // Variante simples (para páginas de autenticação, etc.)
   return (
     <div className={`text-center ${className}`}>
-      <Link href="/" className="text-2xl font-bold text-red-600">
-        🍿 Dyad Snacks
+      <Link href="/" className="text-2xl font-bold text-blue-700">
+        🚗 Itabira Veículos
       </Link>
       {title && <h2 className="mt-6 text-3xl font-bold text-gray-900">{title}</h2>}
       {subtitle && <div className="mt-2 text-sm text-gray-600">{subtitle}</div>}

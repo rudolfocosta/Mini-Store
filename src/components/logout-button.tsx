@@ -17,10 +17,10 @@ export function LogoutButton() {
         router.push('/')
         router.refresh()
       } else {
-        console.error('Logout failed')
+        console.error('Falha ao sair')
       }
     } catch (error) {
-      console.error('An error occurred during logout', error)
+      console.error('Ocorreu um erro ao sair', error)
     }
   }
 
@@ -31,7 +31,7 @@ export function LogoutButton() {
       className="hover:bg-gray-100 text-gray-700"
       onClick={handleLogout}
     >
-      Logout
+      Sair
     </Button>
   )
 }
