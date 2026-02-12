@@ -12,6 +12,7 @@ import { Media } from './collections/Media'
 import { Agencies } from './collections/Agencies'
 import { Vehicles } from './collections/Vehicles'
 import { Orders } from './collections/Orders'
+import { Snacks } from './collections/Snacks'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -36,7 +37,7 @@ export default buildConfig({
   },
   serverURL: getServerSideURL(),
   cors: [getServerSideURL()].filter(Boolean) as string[],
-  collections: [Users, Media, Agencies, Vehicles, Orders],
+  collections: [Users, Media, Agencies, Vehicles, Orders, Snacks],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

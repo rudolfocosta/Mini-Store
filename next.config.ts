@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     }
     return config
   },
+
   images: {
     remotePatterns: [
       {
@@ -21,7 +22,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Your Next.js config here
+
+  // adicionamos isto:
+  turbopack: {},
 }
 
 export default withPayload(nextConfig, { devBundleServerPackages: false })
